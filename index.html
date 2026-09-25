@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXBOT creates custom Discord bots, automation, and server solutions." />
+  <title>NEXBOT — Discord Development</title>
+  <style>
+    :root {
+      --bg: #070817;
+      --panel: #0e1127;
+      --panel-2: #121632;
+      --text: #f7f8ff;
+      --muted: #a6accb;
+      --cyan: #39c7ff;
+      --purple: #8c4dff;
+      --border: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(57,199,255,.12), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(140,77,255,.14), transparent 32%),
+        var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .08em; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 12px; }
+    .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .95rem; }
+    .nav-links a:hover { color: white; }
+    .hero { padding: 86px 0 90px; text-align: center; }
+    .pill {
+      display: inline-flex; padding: 7px 13px; border: 1px solid var(--border);
+      border-radius: 999px; background: rgba(255,255,255,.04); color: #c8cced;
+      font-size: .82rem; margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(3rem, 8vw, 6.8rem); line-height: .98; letter-spacing: -.07em; }
+    .gradient { background: linear-gradient(100deg, var(--cyan), #8c8aff 45%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 650px; margin: 25px auto 32px; color: var(--muted); font-size: 1.1rem; }
+    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 12px; font-weight: 800;
+      border: 1px solid var(--border); transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .primary { background: linear-gradient(100deg, #249eea, #7845f4); }
+    .secondary { background: rgba(255,255,255,.04); color: #e7e9ff; }
+    section { padding: 75px 0; }
+    .section-heading { text-align: center; margin-bottom: 36px; }
+    .section-heading h2 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
+    .section-heading p { color: var(--muted); margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+      border: 1px solid var(--border); border-radius: 20px; padding: 25px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.12);
+    }
+    .icon { font-size: 1.8rem; margin-bottom: 18px; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .feature-list { list-style: none; display: grid; gap: 12px; margin-top: 18px; color: #d9dcf7; }
+    .feature-list li::before { content: "✓"; color: var(--cyan); font-weight: 900; margin-right: 10px; }
+    .cta {
+      text-align: center; border: 1px solid rgba(111,131,255,.35);
+      background: linear-gradient(120deg, rgba(57,199,255,.10), rgba(140,77,255,.13));
+      border-radius: 28px; padding: 58px 24px;
+    }
+    footer { padding: 30px 0 40px; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 60px; }
+      .grid, .about { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a class="brand" href="#">
+        <img src="logo.png" alt="NEXBOT logo" />
+        <span>NEXBOT</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">Why NEXBOT</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="pill">⚡ Custom Discord Development</div>
+      <h1>Build smarter.<br /><span class="gradient">Run better.</span></h1>
+      <p>
+        NEXBOT creates custom Discord bots, automation, and server solutions
+        designed around your community or business.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="https://discord.gg/4kNBD8274b" target="_blank" rel="noopener">Join our Discord ↗</a>
+        <a class="btn secondary" href="#services">Explore services ↓</a>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <div class="section-heading">
+        <h2>What we build</h2>
+        <p>Practical development services for communities and creators.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🤖</div>
+          <h3>Custom Discord Bots</h3>
+          <p>Tailored bots with commands, moderation, tickets, logging, and custom features.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>Automation</h3>
+          <p>Streamline repetitive tasks and connect your Discord server to useful workflows.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛠️</div>
+          <h3>Server Solutions</h3>
+          <p>Server setup, integrations, dashboards, and improvements for a smoother experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="about">
+        <div class="card">
+          <h2>Why work with NEXBOT?</h2>
+          <p style="color:var(--muted); margin-top:12px;">
+            We focus on clear communication, useful features, and solutions
+            built to match each client's requirements.
+          </p>
+          <ul class="feature-list">
+            <li>Custom-built solutions</li>
+            <li>Clear project communication</li>
+            <li>Flexible feature planning</li>
+            <li>Community-focused development</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Have an idea?</h2>
+          <p style="color:var(--muted); margin-top:12px;">
+            Tell us what you want to build. Join the Discord and open a conversation
+            about your project.
+          </p>
+          <div style="margin-top:24px;">
+            <a class="btn primary" href="https://discord.gg/4kNBD8274b" target="_blank" rel="noopener">Discuss your project ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="cta">
+        <h2>Ready to build something?</h2>
+        <p style="color:var(--muted); margin:12px auto 24px; max-width:560px;">
+          Join the NEXBOT community and start planning your next Discord project.
+        </p>
+        <a class="btn primary" href="https://discord.gg/4kNBD8274b" target="_blank" rel="noopener">Join NEXBOT on Discord ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    © 2026 NEXBOT. Built for Discord communities.
+  </footer>
+</body>
+</html>
