@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Zyx Gen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><h1>ZYX GEN<span class="cur"></span></h1><div class="sub">discord <b>vanities</b> &amp; <b>usernames</b> // availability scanner</div></header>
+
+<div class="panel"><h2>&gt; target</h2>
+<label>mode <select id="mode"><option value="invite">discord.gg vanity</option><option value="user">discord username</option></select></label>
+<label>order <select id="order"><option value="rand">random</option><option value="seq">sequential</option></select></label>
+<label>delay ms <input type="number" id="delay" value="1200" min="0" style="width:90px"></label>
+</div>
+
+<div class="panel"><h2>&gt; lists</h2>
+<label><input type="checkbox" class="src" value="l3" checked> 3lc (17,576)</label>
+<label><input type="checkbox" class="src" value="l4" checked> 4lc (456,976)</label>
+<label><input type="checkbox" class="src" value="l5"> 5lc (11,881,376)</label>
+<label><input type="checkbox" class="src" value="brands"> brands</label>
+<label><input type="checkbox" class="src" value="companies"> companies</label>
+<label><input type="checkbox" class="src" value="words"> uncommon words</label>
+<label><input type="checkbox" class="src" value="custom"> custom list</label>
+<textarea id="custom" placeholder="custom names, one per line or space separated" style="margin-top:6px"></textarea>
+<div class="row"><button id="start">start</button><button id="stop" class="stop" disabled>stop</button><button id="clear">clear</button></div>
+</div>
+
+<div id="stats">idle</div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>zyx@gen:~/scan</span></div><div id="term"></div></div>
+
+<div class="panel" style="margin-top:12px"><details><summary>&gt; settings (webhook / proxies)</summary>
+<p>Webhook URL (hits are sent here; if empty they print in the terminal):</p>
+<input type="text" id="hook" placeholder="https://discord.com/api/webhooks/...">
+<div class="row"><button id="testhook">test webhook</button></div>
+<p>Proxies, one per line as <span class="no">ip:port</span> or <span class="no">http://user:pass@ip:port</span>. Leave empty to run direct. They rotate round robin; rate-limited or dead proxies get put on cooldown.</p><div class="row"><button id="loadp">load public proxies (up to 2,500)</button></div>
+<textarea id="proxies" placeholder="1.2.3.4:8080"></textarea>
+<div class="row"><button id="save">save settings</button></div>
+</details></div>
+<footer>zyx gen // use responsibly</footer>
+</div>
+
+<script src="lists.js"></script>
+<script src="app.js"></script></body></html>
